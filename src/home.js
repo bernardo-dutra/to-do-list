@@ -1,15 +1,14 @@
-// src/home.js
 import restaurantImage from "../odin.png"; // Vamos adicionar uma imagem para o restaurante
 
 // Atualiza o título do ambiente
-export function updateEnvTitle(env, container) {
+function updateEnvTitle(env) {
   const envTitle = document.createElement("h2");
   envTitle.textContent = `Ambiente Selecionado: ${env.name}`;
-  container.appendChild(envTitle);
+  return envTitle;
 }
 
 // Atualiza a lista de tarefas
-export function updateTodoList(env, container) {
+function updateTodoList(env) {
   const todoList = document.createElement("ul");
   todoList.classList.add("todo-list");
 
@@ -24,8 +23,7 @@ export function updateTodoList(env, container) {
       deleteTodoButton.classList.add("delete-todo-button");
       deleteTodoButton.addEventListener("click", () => {
         env.todos.splice(index, 1);
-        saveEnvsToLocalStorage();
-        updateHomeContent(env);
+        updateHomeContent(toDoList(env));
       });
 
       todoItem.appendChild(deleteTodoButton);
@@ -34,14 +32,14 @@ export function updateTodoList(env, container) {
   } else {
     const noTodosMessage = document.createElement("p");
     noTodosMessage.textContent = "Nenhuma tarefa adicionada.";
-    container.appendChild(noTodosMessage);
+    return noTodosMessage;
   }
 
-  container.appendChild(todoList);
+  return todoList;
 }
 
 // Cria o formulário para adicionar novas tarefas
-export function createAddTodoForm(env, container) {
+function createAddTodoForm(env) {
   const addTodoForm = document.createElement("form");
   addTodoForm.classList.add("add-todo-form");
 
@@ -56,7 +54,6 @@ export function createAddTodoForm(env, container) {
 
   addTodoForm.appendChild(todoInput);
   addTodoForm.appendChild(addTodoButton);
-  container.appendChild(addTodoForm);
 
   // Evento para adicionar nova tarefa
   addTodoForm.addEventListener("submit", (e) => {
@@ -65,21 +62,34 @@ export function createAddTodoForm(env, container) {
     if (newTodo) {
       env.todos = env.todos || [];
       env.todos.push(newTodo);
-      saveEnvsToLocalStorage();
-      updateHomeContent(env);
+      updateHomeContent(toDoList(env));
     }
   });
+  return addTodoForm;
+}
+
+export function toDoList(env) {
+  const todoListContainer = document.createElement("div");
+  todoListContainer.classList.add("todo-list-container");
+
+  todoListContainer.appendChild(updateEnvTitle(env));
+  todoListContainer.appendChild(updateTodoList(env));
+  todoListContainer.appendChild(createAddTodoForm(env));
+
+  return todoListContainer;
 }
 
 // Função principal para atualizar o conteúdo da home
-export function updateHomeContent(env) {
+export function updateHomeContent(content) {
   const pageContentDiv = document.getElementsByClassName("page-content")[0];
   pageContentDiv.innerHTML = ""; // Limpa o conteúdo atual
-  pageContentDiv.classList.add("home-content");
+  const homeContentDiv = document.createElement("div");
+  homeContentDiv.classList.add("home-content");
 
-  updateEnvTitle(env, pageContentDiv); // Atualiza o título
-  updateTodoList(env, pageContentDiv); // Atualiza a lista de tarefas
-  createAddTodoForm(env, pageContentDiv); // Cria o formulário para adicionar tarefas
+  homeContentDiv.appendChild(content);
+  console.log(homeContentDiv);
+
+  pageContentDiv.appendChild(homeContentDiv);
 }
 
 // Função para salvar os ambientes no localStorage
@@ -88,7 +98,7 @@ export function saveEnvsToLocalStorage() {
   localStorage.setItem("envs", JSON.stringify(envs));
 }
 
-export function createHomePage() {
+export function startPageContent() {
   const homeDiv = document.createElement("div");
   homeDiv.classList.add("home-content");
 
@@ -110,4 +120,9 @@ export function createHomePage() {
   homeDiv.appendChild(paragraph);
 
   return homeDiv;
+}
+
+
+export function updateHomePage(func) {
+  return func();
 }

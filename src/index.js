@@ -1,6 +1,5 @@
 import "./styles.css";
-import { createHomePage } from "./home.js";
-import { createMenuPage } from "./cardapio.js";
+import { createHomePage, startPageContent } from "./home.js";
 import { LateralBar } from "./lateralBar.js";
 
 
@@ -25,6 +24,6 @@ function LoadPage(page) {
 
 document.addEventListener("DOMContentLoaded", () => {
   initializePage();
-  LoadPage(createHomePage);
+  LoadPage(startPageContent);
 });
 
