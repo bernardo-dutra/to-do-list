@@ -1,5 +1,5 @@
 import "./styles.css";
-import { createHomePage, startPageContent } from "./home.js";
+import restaurantImage from "../odin.png"; // Vamos adicionar uma imagem para o restaurante
 import { LateralBar } from "./lateralBar.js";
 
 
@@ -15,6 +15,30 @@ function initializePage() {
   contentDiv.appendChild(pageContent);
 }
 
+function startPageContent() {
+  const homeDiv = document.createElement("div");
+  homeDiv.classList.add("home-content");
+
+  const title = document.createElement("h2");
+  title.textContent = "TODO LIST";
+
+  const image = document.createElement("img");
+  image.src = restaurantImage;
+  image.alt = "Interior do Restaurante Sabor Divino";
+  image.classList.add("main-image");
+
+  const paragraph = document.createElement("p");
+  paragraph.textContent =
+    "Bem-vindo ao meu to-do list! Aqui você pode organizar suas tarefas diárias de forma simples e eficiente.";
+
+
+  homeDiv.appendChild(title);
+  homeDiv.appendChild(image);
+  homeDiv.appendChild(paragraph);
+
+  return homeDiv;
+}
+
 function LoadPage(page) {
   const pageContentDiv = document.getElementsByClassName("page-content")[0];
   pageContentDiv.innerHTML = "";
@@ -25,5 +49,6 @@ function LoadPage(page) {
 document.addEventListener("DOMContentLoaded", () => {
   initializePage();
   LoadPage(startPageContent);
+  console.log("DOM fully loaded and parsed");
 });
 

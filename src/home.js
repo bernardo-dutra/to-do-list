@@ -79,18 +79,6 @@ export function toDoList(env) {
   return todoListContainer;
 }
 
-// Função principal para atualizar o conteúdo da home
-export function updateHomeContent(content) {
-  const pageContentDiv = document.getElementsByClassName("page-content")[0];
-  pageContentDiv.innerHTML = ""; // Limpa o conteúdo atual
-  const homeContentDiv = document.createElement("div");
-  homeContentDiv.classList.add("home-content");
-
-  homeContentDiv.appendChild(content);
-  console.log(homeContentDiv);
-
-  pageContentDiv.appendChild(homeContentDiv);
-}
 
 // Função para salvar os ambientes no localStorage
 export function saveEnvsToLocalStorage() {
@@ -98,9 +86,8 @@ export function saveEnvsToLocalStorage() {
   localStorage.setItem("envs", JSON.stringify(envs));
 }
 
-export function startPageContent() {
+export function mainPageContent() {
   const homeDiv = document.createElement("div");
-  homeDiv.classList.add("home-content");
 
   const title = document.createElement("h2");
   title.textContent = "TODO LIST";
@@ -122,7 +109,15 @@ export function startPageContent() {
   return homeDiv;
 }
 
+// Função principal para atualizar o conteúdo da home
+export function updateHomeContent(content) {
+  const pageContentDiv = document.getElementsByClassName("page-content")[0];
+  pageContentDiv.innerHTML = ""; // Limpa o conteúdo atual
+  const homeContentDiv = document.createElement("div");
+  homeContentDiv.classList.add("home-content");
 
-export function updateHomePage(func) {
-  return func();
+  homeContentDiv.appendChild(content);
+  console.log(homeContentDiv);
+
+  pageContentDiv.appendChild(homeContentDiv);
 }

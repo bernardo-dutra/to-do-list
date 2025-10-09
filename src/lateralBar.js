@@ -1,5 +1,5 @@
 import initialEnvs from './envs.json';
-import { updateHomeContent, startPageContent, toDoList } from "./home.js";
+import { updateHomeContent, mainPageContent, toDoList } from "./home.js";
 
 function change_name(env, envs) {
   const newName = prompt("Digite o novo nome do ambiente:");
@@ -77,7 +77,7 @@ export function LateralBar() {
         e.stopPropagation();
         envs.splice(index, 1);
         saveEnvs(envs);
-        updateHomeContent(startPageContent());
+        updateHomeContent(mainPageContent());
         lateralBarDiv.replaceWith(LateralBar());
       });
 
